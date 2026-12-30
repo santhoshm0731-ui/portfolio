@@ -1,0 +1,168 @@
+article {
+  display:flex;
+  flex-direction:column;
+  border:1px solid var(--line);
+  border-radius:24px;
+  overflow:hidden;
+  background:var(--card);
+  box-shadow:var(--shadow);
+}
+.preview-link {
+  display:block;
+  position:relative;
+  isolation:isolate;
+  container-type:inline-size;
+}
+.preview-link:focus-visible { outline-offset:-4px }
+.preview-link>span {
+  position:absolute;
+  left:4%;
+  bottom:6%;
+  font-size:clamp(10px,2.25cqw,12px);
+  color:white;
+  background:#161511d9;
+  padding:.5em 1em;
+  border-radius:20px;
+}
+.preview {
+  display:grid;
+  place-items:center;
+  position:relative;
+  height:56cqw;
+  overflow:hidden;
+  font-size:2.6cqw;
+}
+.preview:before {
+  content:"";
+  position:absolute;
+  inset:-80% -10% 25%;
+  opacity:.23;
+  border:1px solid white;
+  border-radius:50%;
+  box-shadow:0 0 0 4cqw #ffffff52,0 0 0 8cqw #ffffff42,0 0 0 12cqw #ffffff36;
+  rotate:-22deg;
+}
+.vasthraa { background:linear-gradient(125deg,#934a31,#d48b64 50%,#edb491) }
+.medical { background:linear-gradient(130deg,#155d65,#41b2a4) }
+.shop,.dashboard {
+  position:relative;
+  width:78%;
+  background:#fffcf6;
+  box-shadow:0 3cqw 6cqw #2712084d;
+  border-radius:2cqw;
+  overflow:hidden;
+  transform:translateY(2cqw) rotate(-4deg);
+  transition:transform .5s cubic-bezier(.2,.75,.2,1);
+}
+.shop { color:#411907; font-family:Georgia,serif }
+.shop-bar,.dash-bar { display:flex; align-items:center; gap:2cqw }
+.shop-bar { font:normal 2.4cqw Georgia,serif; letter-spacing:.18em; padding:2.2cqw 3cqw }
+.shop-bar svg { width:3cqw; height:3cqw }
+.shop-bar svg:first-of-type { margin-left:auto }
+.campaign { position:relative }
+.campaign img { width:100%; height:auto; display:block }
+.campaign div { position:absolute; left:7%; top:23%; font:normal 6cqw/1.03 Georgia,serif; letter-spacing:-.04em }
+.campaign small { display:block; color:#fff8ee; background:#4d230e; margin-top:3cqw; padding:1.3cqw 1.8cqw; letter-spacing:.08em; font:normal 1.35cqw 'Manrope Variable',sans-serif }
+.dashboard { color:#143437; padding:3cqw 4cqw; background:#f2faf9; transform:translateY(2cqw) rotate(4deg) }
+.dash-bar { font:700 3.6cqw var(--display); letter-spacing:-.04em }
+.dash-bar svg { width:5cqw; height:5cqw; border-radius:1.5cqw; background:#158880; color:white; padding:.8cqw }
+.dash-bar span { margin-left:auto; font:600 1.8cqw 'Manrope Variable',sans-serif; letter-spacing:0 }
+.chart { border-radius:1.8cqw; border:1px solid #e4ebea; background:white; padding:2.4cqw 4cqw; margin:3cqw 0 0; font-size:2.1cqw }
+.chart>svg:first-child { width:2.4cqw; height:2.4cqw; fill:#ff796d; stroke:none; vertical-align:middle }
+.chart>div:first-of-type { font:700 4cqw var(--display); margin:1cqw 0 }
+.chart b { font-size:2cqw; font-weight:500 }
+.chart>svg:last-of-type { width:100%; background:repeating-linear-gradient(#edf3f2 0 1px,transparent 1px 3.5cqw); overflow:visible }
+.days { display:flex; justify-content:space-between; font-size:1.6cqw; color:#5a7575 }
+.preview-link:is(:hover,:focus-visible) .preview>div { transform:scale(1.07) }
+.body { padding:clamp(22px,2.3vw,34px); display:flex; flex-direction:column; flex:1; align-items:flex-start }
+.body h3 { margin:10px 0 14px }
+.body ul { margin:20px 0 26px }
+.body li { border-radius:8px; background:var(--paper); border:1px solid var(--line); font-size:13px; font-weight:650; padding:4px 10px }
+.study { min-height:44px; color:var(--accent); margin-top:auto; font-size:16px }
+.study:hover svg { transform:translateX(4px) }
+.links { border-top:1px solid var(--line); padding-top:18px; margin-top:22px; align-self:stretch }
+.links a { min-height:44px; font-size:14px; gap:4px }
+dialog {
+  width:min(92%,710px);
+  max-width:none;
+  max-height:86dvh;
+  padding:0;
+  border:1px solid var(--line);
+  border-radius:24px;
+  background:var(--card);
+  color:var(--ink);
+  overscroll-behavior:contain;
+}
+dialog[open] { animation:enter .24s ease-out }
+dialog::backdrop { background:#110e0ace; backdrop-filter:blur(6px) }
+.case { padding:0 clamp(22px,4vw,44px) 30px }
+.case-top { display:flex; align-items:center; justify-content:space-between; gap:10px; position:sticky; top:0; background:var(--card); padding:18px 0 }
+.case-top button { flex-shrink:0 }
+.case h2 { font-size:clamp(34px,4vw,54px); margin:4px 0 15px }
+.case h3 { font-size:24px; margin:26px 0 8px; letter-spacing:-.04em }
+.case p { overflow-wrap:anywhere }
+.architecture {
+  margin:16px 0 0;
+  padding:16px;
+  border:1px solid var(--line);
+  border-radius:16px;
+  background:var(--paper);
+}
+.architecture-flow {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr) 22px minmax(0,1.35fr);
+  gap:8px;
+  align-items:center;
+}
+.architecture-node {
+  min-width:0;
+  min-height:62px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  padding:8px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--card);
+  text-align:center;
+}
+.architecture-node b { color:var(--accent); font:700 15px/1.2 var(--display) }
+.architecture-node span { color:var(--muted); font-size:11px; line-height:1.35 }
+.architecture-arrow { display:grid; place-items:center; color:var(--orange) }
+.architecture-services { display:grid; gap:8px }
+.architecture-services .architecture-node { min-height:46px }
+.architecture figcaption { margin-top:12px; color:var(--muted); font-size:13px; line-height:1.55 }
+.payment-flow { display:grid; gap:12px; margin:14px 0 0; padding:0; list-style:none; counter-reset:payment-step }
+.payment-flow li {
+  display:grid;
+  grid-template-columns:28px minmax(0,1fr);
+  align-items:start;
+  gap:10px;
+  color:var(--muted);
+  counter-increment:payment-step;
+}
+.payment-flow li:before {
+  content:counter(payment-step);
+  width:28px;
+  height:28px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:var(--tint);
+  color:var(--accent);
+  font:700 13px/1 var(--display);
+}
+@media (max-width:480px) {
+  .links { gap:12px }
+  .links a { font-size:13px }
+  .case-top small { font-size:11px }
+  .architecture { padding:12px }
+  .architecture-flow { grid-template-columns:1fr; gap:6px }
+  .architecture-arrow svg { rotate:90deg }
+  .architecture-services { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px }
+  .architecture-node { min-height:54px }
+  .architecture-node b { font-size:14px }
+  .architecture-node span { font-size:10px }
+}
