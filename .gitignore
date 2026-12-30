@@ -1,0 +1,8 @@
+node_modules/
+dist/
+portfolio.zip
+.idea/
+.env
+.env.*
+!.env.example
+*.log
