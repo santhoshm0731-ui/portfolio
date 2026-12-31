@@ -15,7 +15,13 @@ For a host that builds from Git, use the repository root and these settings.
 
 For manual deployment, upload the **contents** of `dist/` or extract the latest `portfolio.zip` into the host's public directory. Keep `index.html` at the top level alongside `assets/` and `stack/`. The ZIP is a snapshot. After edits, rebuild and upload the new files.
 
-The site works at a domain root or a subdirectory such as `/portfolio/`. The case studies use `#vasthraa` and `#medical`, so no routing rewrites are needed. Use HTTPS for the copy-email button.
+The site works at a domain root or a subdirectory such as `/portfolio/`. Use HTTPS for the copy-email button.
+
+## Search and sharing
+
+Vite renders the homepage and the case studies into HTML at build time. Publish all of `dist/`, including `vasthraa.html`, `medical.html`, `robots.txt` and `sitemap.xml`. Serve those files directly. The homepage still opens case studies in dialogs and supports existing `#vasthraa` and `#medical` links.
+
+The canonical site URL is `https://santhosh-portfolio.amplify.app/`. If it changes, update `base` in `src/render.jsx` (include the trailing slash) and rebuild. Project titles and descriptions live in `src/content.js`. The 1200 × 630 sharing image in `public/social-preview.jpg` is a screenshot of the portfolio header.
 
 ## Local development
 

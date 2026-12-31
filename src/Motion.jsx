@@ -6,16 +6,14 @@ export function RevealHeading({children, ...props}) {
 
   return <m.h2
     {...props}
-    initial={reduceMotion ? false : {opacity: 0, y: 22}}
-    whileInView={reduceMotion ? undefined : {opacity: 1, y: 0}}
+    whileInView={reduceMotion ? undefined : {opacity: [0, 1], y: [22, 0]}}
     viewport={{once: true, amount: .65}}
     transition={{duration: reduceMotion ? 0 : .62, ease: [.22, 1, .36, 1]}}>
     {children}
     <m.span
       className="heading-dot"
       aria-hidden="true"
-      initial={reduceMotion ? false : {scale: 0}}
-      whileInView={reduceMotion ? undefined : {scale: 1}}
+      whileInView={reduceMotion ? undefined : {scale: [0, 1]}}
       viewport={{once: true, amount: .65}}
       transition={{type: 'spring', stiffness: 440, damping: 14, delay: reduceMotion ? 0 : .42}}>
       .

@@ -1,12 +1,11 @@
 import React, {useState, useEffect, useRef} from 'react'
-import {createRoot} from 'react-dom/client'
 import {AnimatePresence, LazyMotion, MotionConfig, animate, m, useInView, useMotionValue, useReducedMotion, useTransform} from 'framer-motion'
 import {ReactLenis} from 'lenis/react'
 import './fonts.css'
 import 'lenis/dist/lenis.css'
 import Portrait, {Mark} from './PythonArt'
 import Icon from './Icon'
-import Work from './Work'
+import Work, {StudyLink} from './Work'
 import {Magnetic, RevealHeading} from './Motion'
 import {git, linked, skills, projects, email} from './content'
 import './style.css'
@@ -14,12 +13,13 @@ import './style.css'
 const sections = ['Home', 'Work', 'Experience', 'Skills', 'About']
 
 function Header() {
-  const [dark, setDark] = useState(document.documentElement.dataset.theme === 'dark')
+  const [dark, setDark] = useState(false)
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState('Home')
   const menu = useRef(null)
 
   useEffect(() => {
+    setDark(document.documentElement.dataset.theme === 'dark')
     const items = sections.map(name => document.getElementById(name.toLowerCase()))
     function update() {
       const atEnd = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2
@@ -97,33 +97,18 @@ function TechLinks({select, duplicate = false}) {
 }
 
 function Hero({select}) {
-  const reduceMotion = useReducedMotion()
   return <>
     <section className="hero">
       <div className="copy">
         <a className="status" href="#contact">Available for work</a>
-        <m.h1>
-          <m.small
-            initial={reduceMotion ? false : {opacity: 0, y: 28}}
-            animate={{opacity: 1, y: 0}}
-            transition={{duration: reduceMotion ? 0 : .65, ease: [.22, 1, .36, 1]}}>
-            Hi, I’m
-          </m.small>
-          <m.span className="hero-name"
-            initial={reduceMotion ? false : {opacity: 0, y: 34}}
-            animate={{opacity: 1, y: 0}}
-            transition={{duration: reduceMotion ? 0 : .7, delay: reduceMotion ? 0 : .16, ease: [.22, 1, .36, 1]}}>
-            Santhosh M<span>.</span>
-          </m.span>
-          <m.svg aria-hidden="true" viewBox="0 0 220 18" fill="currentColor"
-            initial={reduceMotion ? false : {scaleX: 0}}
-            animate={{scaleX: 1}}
-            transition={{duration: reduceMotion ? 0 : .62, delay: reduceMotion ? 0 : .8, ease: [.65, 0, .35, 1]}}
-            style={{transformOrigin: 'left center'}}>
+        <h1>
+          <small>Hi, I’m </small>
+          <span className="hero-name">Santhosh M<span>.</span></span>
+          <svg aria-hidden="true" viewBox="0 0 220 18" fill="currentColor">
             <path d="M2 13Q84 -7 213 6L219 10Q118 5 4 17Z"/>
             <path d="M54 15Q126 3 198 12Q128 9 54 17Z"/>
-          </m.svg>
-        </m.h1>
+          </svg>
+        </h1>
         <h2><span>Python</span> Full Stack Developer</h2>
         <p>I build web apps with <b>Django</b> and <b>React</b>, from payment APIs that handle retries to checkouts that keep stock accurate.</p>
         <div className="row cta">
@@ -146,10 +131,20 @@ function Hero({select}) {
   </>
 }
 
+function SkillExample({skill}) {
+  const project = projects[skill.project]
+  return <>
+    <ul>{skill.tools.map(tool => <li key={tool}>
+      {['Python', 'Django', 'React', 'JavaScript', 'MySQL'].includes(tool) && <Mark name={tool} loading="lazy"/>}{tool}
+    </li>)}</ul>
+    <h3>{skill.title}</h3><p>{skill.text}</p>
+    <StudyLink project={project}>Explore {project.name} <Icon name="right" size={17}/></StudyLink>
+  </>
+}
+
 function Skills({index, select}) {
   const reduceMotion = useReducedMotion()
   const skill = skills[index]
-  const project = projects[skill.project]
   return <section id="skills">
     <small>03 / Skills</small><RevealHeading>Technical skills</RevealHeading>
     <div className="toolbox">
@@ -164,18 +159,15 @@ function Skills({index, select}) {
       </div>
       <div id="example" aria-live="polite" aria-atomic="true">
         <AnimatePresence mode="wait" initial={false}>
-        <m.div key={skill.name}
-          initial={reduceMotion ? false : {opacity: 0, y: 8}}
-          animate={{opacity: 1, y: 0}}
-          exit={reduceMotion ? undefined : {opacity: 0, y: -5}}
-          transition={{duration: reduceMotion ? 0 : .22}}>
-          <ul>{skill.tools.map(tool => <li key={tool}>
-            {['Python', 'Django', 'React', 'JavaScript', 'MySQL'].includes(tool) && <Mark name={tool} loading="lazy"/>}{tool}
-          </li>)}</ul>
-          <h3>{skill.title}</h3><p>{skill.text}</p>
-          <a href={'#' + project.id}>Explore {project.name} <Icon name="right" size={17}/></a>
-        </m.div>
+          <m.div key={skill.name}
+            initial={reduceMotion ? false : {opacity: 0, y: 8}}
+            animate={{opacity: 1, y: 0}}
+            exit={reduceMotion ? undefined : {opacity: 0, y: -5}}
+            transition={{duration: reduceMotion ? 0 : .22}}>
+            <SkillExample skill={skill}/>
+          </m.div>
         </AnimatePresence>
+        <noscript>{skills.slice(1).map(item => <SkillExample key={item.name} skill={item}/>)}</noscript>
       </div>
     </div>
   </section>
@@ -185,12 +177,13 @@ function CountUp({value}) {
   const ref = useRef(null)
   const visible = useInView(ref, {once: true, amount: .55})
   const reduceMotion = useReducedMotion()
-  const count = useMotionValue(0)
+  const count = useMotionValue(value)
   const formatted = useTransform(count, latest => Math.round(latest).toLocaleString('en-US') + '+')
 
   useEffect(() => {
-    if (!visible) return
-    const controls = animate(count, value, {duration: reduceMotion ? 0 : 1.65, ease: 'easeOut'})
+    if (!visible || reduceMotion) return
+    count.set(0)
+    const controls = animate(count, value, {duration: 1.65, ease: 'easeOut'})
     return () => controls.stop()
   }, [count, reduceMotion, value, visible])
 
@@ -273,7 +266,7 @@ function App() {
   </div>
 }
 
-function Root() {
+export default function Root() {
   const reduceMotion = useReducedMotion()
   const app = <LazyMotion features={() => import('./motionFeatures.js').then(module => module.default)} strict>
     <MotionConfig reducedMotion={reduceMotion ? 'always' : 'never'}><App/></MotionConfig>
@@ -282,5 +275,3 @@ function Root() {
     {app}
   </ReactLenis>
 }
-
-createRoot(document.getElementById('root')).render(<Root/>)

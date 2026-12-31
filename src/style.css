@@ -349,8 +349,13 @@ footer .social a svg:last-child { color:#fff }
 
 @keyframes float { to { transform:translateY(-10px) } }
 @keyframes enter { from { opacity:.3; transform:translateY(9px) } }
+@keyframes greet { from { opacity:0; transform:translateY(30px) } }
+@keyframes underline { from { transform:scaleX(0) } }
 @keyframes pulse { 60%,100% { box-shadow:0 0 0 8px transparent } }
 @media (prefers-reduced-motion:no-preference) {
+  h1 small { animation:greet .65s cubic-bezier(.22,1,.36,1) both }
+  h1 .hero-name { animation:greet .7s .16s cubic-bezier(.22,1,.36,1) both }
+  h1 svg { animation:underline .62s .8s cubic-bezier(.65,0,.35,1) both; transform-origin:left center }
   @supports (animation-timeline:view()) {
     .metrics,.toolbox,#about .grid {
       animation:enter linear both;
@@ -358,6 +363,11 @@ footer .social a svg:last-child { color:#fff }
       animation-range:entry 0% entry 25%;
     }
   }
+}
+@media (scripting:none) {
+  button,.categories,button.menu { display:none }
+  .toolbox { grid-template-columns:1fr }
+  #example noscript ul { margin-top:32px }
 }
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after { animation:none !important; transition:none !important }

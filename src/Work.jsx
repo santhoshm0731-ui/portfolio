@@ -63,8 +63,14 @@ function Links({project}) {
     <a href={url} key={url}>{name} <Icon name="upRight" size={14}/></a>)}</div>
 }
 
-function currentProject() {
-  return projects.find(p => location.hash === '#' + p.id)
+export function StudyLink({project, ...props}) {
+  function openDialog(event) {
+    // Keep the inline dialog for ordinary clicks and a real page for new tabs and crawlers.
+    if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+    event.preventDefault()
+    location.hash = project.id
+  }
+  return <a {...props} href={'./' + project.id + '.html'} onClick={openDialog}/>
 }
 
 function ArchitectureDiagram() {
@@ -84,15 +90,16 @@ function ArchitectureDiagram() {
 }
 
 function CaseStudy() {
-  const [project, setProject] = useState(currentProject)
+  const [project, setProject] = useState(null)
   const dialog = useRef(null)
   const fromPage = useRef(false)
 
   useEffect(() => {
     function sync(event) {
-      fromPage.current = !projects.some(p => new URL(event.oldURL).hash === '#' + p.id)
-      setProject(currentProject())
+      if (event) fromPage.current = !projects.some(p => new URL(event.oldURL).hash === '#' + p.id)
+      setProject(projects.find(p => location.hash === '#' + p.id))
     }
+    sync()
     window.addEventListener('hashchange', sync)
     return () => window.removeEventListener('hashchange', sync)
   }, [])
@@ -119,26 +126,43 @@ function CaseStudy() {
   return <dialog ref={dialog} aria-labelledby="case-title" data-lenis-prevent
     onCancel={e => {e.preventDefault(); dismiss()}}
     onClick={e => {if (e.target === dialog.current) dismiss()}}>
-    {project && <div className="case">
-      <div className="case-top">
-        <small>{project.type} / Case study</small>
-        <button className="circle" aria-label="Close case study" onClick={dismiss}><Icon name="close"/></button>
-      </div>
-      <h2 id="case-title">{project.name}<span>.</span></h2>
-      <p>{project.intro}</p>
-      {project.caseStudy && <>
-        <h3>Problem</h3><p>{project.caseStudy.problem}</p>
-        <h3>Architecture</h3><ArchitectureDiagram/>
-        <h3>Payment retry flow</h3>
-        <ol className="payment-flow">
-          {project.caseStudy.paymentFlow.map((step, index) => <li key={step}>{step}</li>)}
-        </ol>
-        <h3>What I learned</h3><p>{project.caseStudy.learned}</p>
-      </>}
-      {project.notes.map(([title, body]) => <div key={title}><h3>{title}</h3><p>{body}</p></div>)}
-      <Links project={project}/>
-    </div>}
+    {project && <StudyContent project={project} dismiss={dismiss}/>}
   </dialog>
+}
+
+function StudyContent({project, dismiss}) {
+  const Title = dismiss ? 'h2' : 'h1'
+  const Heading = dismiss ? 'h3' : 'h2'
+  return <div className="case">
+    <div className="case-top">
+      <small>{project.type} / Case study</small>
+      {dismiss && <button className="circle" aria-label="Close case study" onClick={dismiss}><Icon name="close"/></button>}
+    </div>
+    <Title id="case-title">{project.name}<span>.</span></Title>
+    {!dismiss && <p className="case-stack">{project.stack}</p>}
+    <p>{project.intro}</p>
+    {project.caseStudy && <>
+      <Heading>Problem</Heading><p>{project.caseStudy.problem}</p>
+      <Heading>Architecture</Heading><ArchitectureDiagram/>
+      <Heading>Payment retry flow</Heading>
+      <ol className="payment-flow">
+        {project.caseStudy.paymentFlow.map((step, index) => <li key={step}>{step}</li>)}
+      </ol>
+      <Heading>What I learned</Heading><p>{project.caseStudy.learned}</p>
+    </>}
+    {project.notes.map(([title, body]) => <div key={title}><Heading>{title}</Heading><p>{body}</p></div>)}
+    <Links project={project}/>
+  </div>
+}
+
+export function StudyPage({project}) {
+  return <main className="study-page">
+    <div className="bar">
+      <a className="logo" href="./"><Icon name="code" size={30}/>Santhosh<span>.</span></a>
+      <a href="./#work">All projects <Icon name="right" size={17}/></a>
+    </div>
+    <article><StudyContent project={project}/></article>
+  </main>
 }
 
 export default function Work() {
@@ -146,14 +170,14 @@ export default function Work() {
     <small>01 / Projects</small><RevealHeading>Selected work</RevealHeading>
     <div className="grid">
       {projects.map(p => <ProjectCard key={p.id} id={p.id}>
-        <a className="preview-link" href={'#' + p.id} aria-label={'Read ' + p.name + ' case study'}>
+        <StudyLink className="preview-link" project={p} aria-label={'Read ' + p.name + ' case study'}>
           <Preview id={p.id}/>
           <span>Concept preview</span>
-        </a>
+        </StudyLink>
         <div className="body">
           <small>{p.type}</small><h3>{p.name}</h3><p>{p.intro}</p>
           <ul>{p.stack.split(' · ').map(name => <li key={name}>{name}</li>)}</ul>
-          <a className="study" href={'#' + p.id}>Read case study <Icon name="right"/></a>
+          <StudyLink className="study" project={p}>Read {p.name} case study <Icon name="right"/></StudyLink>
           <Links project={p}/>
         </div>
       </ProjectCard>)}

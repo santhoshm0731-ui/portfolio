@@ -2,6 +2,8 @@ export const git='https://github.com/santhoshm0731-ui'
 export const linked='https://www.linkedin.com/in/santhoshm0731/'
 export const projects=[
  {id:'vasthraa',name:'Vasthraa',type:'E-commerce',stack:'React · Django REST · MySQL · AWS',
+ title:'Vasthraa | Django and React E-commerce Case Study',
+ description:'How Santhosh M built a React storefront and Django checkout with MySQL inventory locks, safe order retries and Razorpay payments.',
  intro:'A fashion store with a checkout built to handle two people buying the last item at the same time.',
  links:[['Live store','https://vasthraa.shop'],['Frontend',git+'/ecommerce-frontend'],['Backend',git+'/ecommerce-backend']],
  caseStudy:{
@@ -11,6 +13,8 @@ export const projects=[
  },
  notes:[['From search to delivery','I built the React product filters, wishlist, cart and order tracking screens. Product images are served through Cloudinary. The application uses JWTs in HttpOnly cookies with CSRF protection.']]},
  {id:'medical',name:'AI Medical Assistant',type:'Healthcare prototype',stack:'Python · Django · Keras · DialoGPT',
+ title:'AI Medical Assistant | Django Prototype Case Study',
+ description:'Explore Santhosh M’s Django prototype for appointments, patient charts and pharmacy orders, including the limits of its Keras classifier and chatbot.',
  intro:'One Django application connects patients, doctors and pharmacists for appointments, chat and pharmacy orders.',
  links:[['Repository',git+'/AI-medical-assist']],
  notes:[['Three workflows','Patients can book appointments and chat with doctors. Pharmacists handle marketplace orders, and patients can follow order progress. I separated access by role, with an additional admin account.'],['Health history','I built charts for blood pressure, blood sugar, heart rate and other readings. Patients can export their history as a PDF for appointments.'],['Model limitations','The Keras classifier uses synthetic training data covering 32 conditions. It is a demonstration and has no established clinical accuracy. The chatbot uses more than 100 rule-based responses and a DialoGPT-small fallback.']]}
