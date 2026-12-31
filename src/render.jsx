@@ -45,6 +45,7 @@ function Metadata({project}) {
   }
   return <>
     <title>{title}</title>
+    {!project && <meta name="google-site-verification" content="-nGDCrf4dOfcYTUiprUQ3ZsUTX5JbNSl6S2kA8blDVI" />}
     <meta name="description" content={description}/>
     <meta name="author" content={person.name}/>
     <meta property="og:type" content={project ? 'article' : 'website'}/>
